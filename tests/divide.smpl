@@ -1,0 +1,5 @@
+main var a, b, q; {
+    let a <- call InputNum(); let b <- call InputNum();
+    if b != 0 then let q <- a / b; call OutputNum(q); call OutputNum(a - q * b) fi;
+    call OutputNum((a + 7) / 3 * 3 / 2)
+}.

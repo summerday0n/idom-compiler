@@ -1,0 +1,21 @@
+main 
+
+var i,j;
+array[3][5] trans;
+array[4][4] arr;
+
+{
+
+    let i <- 0;
+
+    let trans[2][3] <- 10;
+    let trans[2][3] <- 1;
+
+
+    let j <- trans[2][3];
+    let i <- 99+10;
+    let i <- trans[2][3] + 1;
+    let i <- arr[2][3] + 7;
+
+
+}.

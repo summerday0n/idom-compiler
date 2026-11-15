@@ -1,0 +1,7 @@
+main var a, b;
+function inc(x); { return x + 1 };
+{
+  let a <- call InputNum();
+  let b <- call inc(a);
+  call OutputNum(b)
+}.

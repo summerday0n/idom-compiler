@@ -1,0 +1,7 @@
+main var a, b; {
+  let a <- call InputNum; let b <- call InputNum;
+  if a == b then call OutputNum(1) else call OutputNum(0) fi;
+  if a <= b then call OutputNum(a / 2) fi;
+  call OutputNewLine;
+  if a != b then let a <- b - a fi;
+}.

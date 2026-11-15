@@ -1,0 +1,16 @@
+main
+var a, b, i, s, t;
+array[3][4] m;
+{
+    let a <- call InputNum(); let b <- call InputNum();
+    let i <- 0; let s <- 0;
+    let t <- a * b;
+    while i < 4 do
+        let m[1][i] <- a * b + i;
+        let s <- s + a * b + m[1][i] + m[0][i];
+        if s > 100 then let m[0][i] <- s else let s <- s + m[1][i] fi;
+        let s <- s + m[0][i];
+        let i <- i + 1
+    od;
+    let t <- t + m[1][2] + m[1][2] + m[0][3]
+}.

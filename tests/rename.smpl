@@ -1,0 +1,10 @@
+main var a, b, c, d, x, n; {
+  let a <- call InputNum(); let b <- call InputNum(); let c <- 1; let n <- 0;
+  while n < 3 do
+    let d <- a * b;
+    let x <- a * b + c;
+    let b <- b + 1;
+    let n <- n + 1
+  od;
+  call OutputNum(x)
+}.

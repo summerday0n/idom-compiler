@@ -1,0 +1,30 @@
+
+
+
+main
+
+var a, b;
+
+{
+
+let a <- call InputNum;
+let b <- a + 1;
+
+while a < 10
+do
+	while b < 10 
+	do
+		let b <- b + a;
+	od;
+	
+	let a <- a + 1;
+	let b <- b + 1;
+	
+od;
+
+
+
+
+
+
+}.

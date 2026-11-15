@@ -1,0 +1,5 @@
+main var x, y; {
+  let x <- call InputNum();
+  if x > 0 then let y <- 5 fi;
+  call OutputNum(y)
+}.

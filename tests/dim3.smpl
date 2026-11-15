@@ -1,0 +1,8 @@
+main var i, j, k; array[2][2][2] a; {
+  let i <- 0;
+  while i < 2 do let j <- 0;
+    while j < 2 do let k <- 0;
+      while k < 2 do let a[i][j][k] <- i * 4 + j * 2 + k + 1; let k <- k + 1 od;
+      let j <- j + 1 od;
+    let i <- i + 1 od
+}.

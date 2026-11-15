@@ -1,0 +1,6 @@
+main var i, x; array[4] a; {
+  let i <- call InputNum();
+  let x <- a[i];
+  while x < 3 do let a[i] <- a[i] + 1; let x <- a[i] od;
+  let x <- x + a[i] * 100
+}.

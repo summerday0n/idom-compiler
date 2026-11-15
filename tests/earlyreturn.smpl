@@ -1,0 +1,17 @@
+main
+var x, y;
+function clamp(v, lo, hi);
+{
+    if v < lo then return lo fi;
+    if v > hi then return hi fi;
+    while v > 100 do let v <- v - 1 od;
+    return v;
+    let v <- v + 1
+};
+{
+    let x <- call InputNum();
+    let y <- call clamp(x, 0, 50);
+    call OutputNum(y);
+    if y == 50 then return fi;
+    call OutputNum(x)
+}.

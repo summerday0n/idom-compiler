@@ -1,0 +1,35 @@
+
+
+
+
+main
+
+var a;
+
+
+{
+
+
+
+	let a <- 8;
+	
+	if a > 8
+	
+	then
+		
+		while a > 0
+		
+		do
+			let a <- a - 1;
+		od;
+		
+	else
+	
+		while a < 8
+		
+		do
+			let a <- a + 1;
+		od;
+	fi;
+
+}.

@@ -1,0 +1,13 @@
+main var i, j, k, s; {
+  let i <- call InputNum(); let s <- 0;
+  while i < 3 do
+    let j <- 0;
+    while j < 3 do
+      let k <- 0;
+      while k < 2 do let s <- s + i * j + k; let k <- k + 1 od;
+      let j <- j + 1
+    od;
+    let i <- i + 1
+  od;
+  call OutputNum(s)
+}.

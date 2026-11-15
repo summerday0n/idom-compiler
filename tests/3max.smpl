@@ -1,0 +1,20 @@
+main
+var a, b, c, d; {
+let a <- call InputNum();
+let b <- call InputNum();
+let c <- call InputNum();
+if a >= b then
+    if a >= c then
+        let d <- a;
+    else
+        let d <- c;
+    fi;
+else
+    if b >= c then
+        let d <- b;
+    else
+        let d <- c;
+    fi;
+fi;
+call OutputNum(d)
+}.

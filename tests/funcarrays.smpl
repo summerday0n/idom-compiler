@@ -1,0 +1,33 @@
+main
+var s, t;
+array[5] g;
+function sumsq(n);
+var i, acc;
+array[5] tmp;
+{
+    let i <- 0;
+    while i < 5 do
+        let tmp[i] <- i * n;
+        let i <- i + 1
+    od;
+    let acc <- 0;
+    let i <- 0;
+    while i < 5 do
+        let acc <- acc + tmp[i] * tmp[i];
+        let i <- i + 1
+    od;
+    return acc
+};
+void function noargs();
+{
+    call OutputNum(7)
+};
+{
+    let s <- call InputNum;
+    let g[0] <- s;
+    let t <- call sumsq(g[0]) + g[0];
+    let g[1] <- t;
+    call noargs;
+    call noargs();
+    call OutputNum(g[0] + g[1])
+}.

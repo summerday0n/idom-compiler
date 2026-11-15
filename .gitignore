@@ -5,3 +5,4 @@ __pycache__/
 *.gv
 *.png
 .DS_Store
+*.egg-info/

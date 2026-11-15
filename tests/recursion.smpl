@@ -1,0 +1,23 @@
+main
+var n;
+function fact(k);
+{
+    if k <= 1 then return 1 fi;
+    return k * call fact(k - 1)
+};
+function fib(k);
+var a, b;
+{
+    if k < 2 then return k else
+        let a <- call fib(k - 1);
+        let b <- call fib(k - 2);
+        return a + b
+    fi
+};
+{
+    let n <- call InputNum();
+    if n > 10 then let n <- 10 fi;
+    call OutputNum(call fact(n));
+    call OutputNum(call fib(n));
+    call OutputNewLine
+}.

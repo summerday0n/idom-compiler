@@ -1,0 +1,24 @@
+main
+var n, r;
+function iseven(k);
+{
+    if k == 0 then return 1 fi;
+    return call isodd(k - 1)
+};
+function isodd(k);
+{
+    if k == 0 then return 0 fi;
+    return call iseven(k - 1)
+};
+void function show(x, y);
+{
+    call OutputNum(x * 100 + y);
+    call OutputNewLine
+};
+{
+    let n <- call InputNum();
+    if n < 0 then let n <- 0 - n fi;
+    let r <- call iseven(n);
+    call show(n, r);
+    call show(r, call isodd(n))
+}.

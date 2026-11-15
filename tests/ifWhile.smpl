@@ -1,0 +1,34 @@
+
+
+main
+var a,b,c,d,e; 
+var h,k,i;
+{
+	
+	let a <- 11;
+	let b <- a;
+	let c <- b;
+	let d <- b + c;
+	let e <- a + b;
+	
+	if a * 4 < ( 3 + 7) 
+	
+	then 
+	let d <- d + e; 
+	let a <- d; 
+	
+	else 
+	let d <- e;
+	
+	fi;
+	
+	
+	while d + e > ( a * b )
+	
+	do
+	
+	let a <- d + c;
+	let d <- b + e;
+	
+	od;
+}.

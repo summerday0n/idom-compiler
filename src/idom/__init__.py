@@ -15,8 +15,8 @@ class Compilation:
     program: Program
     warnings: list = field(default_factory=list)
 
-    def ir_text(self):
-        return format_program(self.program)
+    def ir_text(self, show_dominators=False):
+        return format_program(self.program, show_dominators)
 
     def dot(self, **options):
         return to_dot(self.program, **options)

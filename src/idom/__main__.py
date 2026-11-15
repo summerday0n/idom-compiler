@@ -16,7 +16,7 @@ def main(argv=None):
                     help="numbers for InputNum when running (default: read from stdin)")
     ap.add_argument("--no-opt", action="store_true", help="skip common subexpression "
                                                           "elimination")
-    ap.add_argument("--no-dom", action="store_true", help="omit dominator edges in Dot output")
+    ap.add_argument("--dom", action="store_true", help="show dominators: 'dom' edges in the Dot graph")
     args = ap.parse_args(argv)
 
     sys.setrecursionlimit(10_000)
@@ -30,9 +30,9 @@ def main(argv=None):
         return 1
 
     if args.ir or not (args.dot or args.run):
-        print(result.ir_text())
+        print(result.ir_text(show_dominators=args.dom))
     if args.dot:
-        text = result.dot(show_dominators=not args.no_dom)
+        text = result.dot(show_dominators=args.dom)
         if args.dot == "-":
             sys.stdout.write(text)
         else:

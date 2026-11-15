@@ -206,7 +206,7 @@ def format_instruction(instr):
     return f"{instr.id}: {body}"
 
 
-def format_program(program):
+def format_program(program, show_dominators=False):
     lines = []
     for fn in program.all_functions:
         if fn.is_main:
@@ -219,7 +219,7 @@ def format_program(program):
             extra = []
             if preds:
                 extra.append(f"preds {preds}")
-            if b.idom is not None:
+            if show_dominators and b.idom is not None:
                 extra.append(f"idom {b.idom.name}")
             lines.append(f"  {b.name}:" + (f"    ; {'; '.join(extra)}" if extra else ""))
             for instr in b.all_instructions():

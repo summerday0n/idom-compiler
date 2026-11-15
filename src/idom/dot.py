@@ -11,7 +11,7 @@ def _node(fn, block):
     return f"bb{block.index}" if fn.is_main else f"{fn.name}_bb{block.index}"
 
 
-def to_dot(program, show_dominators=True, show_calls=True):
+def to_dot(program, show_dominators=False, show_calls=True):
     lines = ["digraph G {", "  node [fontname=\"Courier\"];"]
     calls = []
     for fn in program.all_functions:

@@ -1,0 +1,57 @@
+main
+  BB0:
+    1: const #10
+    -> BB1
+  BB1:    ; preds BB0
+    2: read
+    3: cmp (2) (1)
+    4: ble (3) (6)
+    -> BB2
+  BB2:    ; preds BB1
+    5: bra (6)
+  BB3:    ; preds BB2, BB1
+    6: phi (1) (2)
+    7: call fact (6)
+    8: write (7)
+    9: call fib (6)
+    10: write (9)
+    11: writeNL
+    12: end
+
+function fact(k)
+  BB0:
+    13: const #1
+    14: const #0
+    -> BB1
+  BB1:    ; preds BB0
+    15: param #0 k
+    16: cmp (15) (13)
+    17: bgt (16) (19)
+    -> BB2
+  BB2:    ; preds BB1
+    18: ret (13)
+  BB3:    ; preds BB1
+    19: sub (15) (13)
+    20: call fact (19)
+    21: mul (15) (20)
+    22: ret (21)
+
+function fib(k)
+  BB0:
+    23: const #2
+    24: const #1
+    -> BB1
+  BB1:    ; preds BB0
+    25: param #0 k
+    26: cmp (25) (23)
+    27: bge (26) (29)
+    -> BB2
+  BB2:    ; preds BB1
+    28: ret (25)
+  BB3:    ; preds BB1
+    29: sub (25) (24)
+    30: call fib (29)
+    31: sub (25) (23)
+    32: call fib (31)
+    33: add (30) (32)
+    34: ret (33)

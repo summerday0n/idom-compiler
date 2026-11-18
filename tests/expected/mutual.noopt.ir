@@ -1,0 +1,66 @@
+main
+  BB0:
+    1: const #0
+    -> BB1
+  BB1:    ; preds BB0
+    2: read
+    3: cmp (2) (1)
+    4: bge (3) (7)
+    -> BB2
+  BB2:    ; preds BB1
+    5: sub (1) (2)
+    6: bra (7)
+  BB3:    ; preds BB2, BB1
+    7: phi (5) (2)
+    8: call iseven (7)
+    9: call show (7) (8)
+    10: call isodd (7)
+    11: call show (8) (10)
+    12: end
+
+function iseven(k)
+  BB0:
+    13: const #0
+    14: const #1
+    -> BB1
+  BB1:    ; preds BB0
+    15: param #0 k
+    16: cmp (15) (13)
+    17: bne (16) (19)
+    -> BB2
+  BB2:    ; preds BB1
+    18: ret (14)
+  BB3:    ; preds BB1
+    19: sub (15) (14)
+    20: call isodd (19)
+    21: ret (20)
+
+function isodd(k)
+  BB0:
+    22: const #0
+    23: const #1
+    -> BB1
+  BB1:    ; preds BB0
+    24: param #0 k
+    25: cmp (24) (22)
+    26: bne (25) (28)
+    -> BB2
+  BB2:    ; preds BB1
+    27: ret (22)
+  BB3:    ; preds BB1
+    28: sub (24) (23)
+    29: call iseven (28)
+    30: ret (29)
+
+void function show(x, y)
+  BB0:
+    31: const #100
+    -> BB1
+  BB1:    ; preds BB0
+    32: param #0 x
+    33: param #1 y
+    34: mul (32) (31)
+    35: add (34) (33)
+    36: write (35)
+    37: writeNL
+    38: ret

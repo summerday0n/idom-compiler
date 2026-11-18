@@ -1,0 +1,15 @@
+digraph G {
+  graph [fontname="Courier"];
+  node [fontname="Courier", style=rounded, shape=record];
+  edge [fontname="Courier"];
+  bb0 [label="<b>BB0 | {1: const #5\l|2: const #1\l|3: const #0\l}"];
+  bb1 [label="<b>BB1 | {4: read\l|5: read\l|6: mul (4) (5)\l}"];
+  bb2 [label="<b>join\nBB2 | {7: phi (4) (13)\l|8: phi (6) (15)\l|9: phi (3) (12)\l|10: cmp (7) (1)\l|11: bge (10) (17)\l}"];
+  bb3 [label="<b>BB3 | {12: mul (7) (5)\l|13: add (7) (2)\l|14: mul (13) (5)\l|15: add (8) (14)\l|16: bra (7)\l}"];
+  bb4 [label="<b>BB4 | {17: write (8)\l|18: write (9)\l|19: end\l}"];
+  bb0:s -> bb1:n [label="fall-through"];
+  bb1:s -> bb2:n [label="fall-through"];
+  bb2:s -> bb3:n [label="fall-through"];
+  bb2:s -> bb4:n [label="branch"];
+  bb3:s -> bb2:n [label="branch"];
+}

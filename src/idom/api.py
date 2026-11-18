@@ -15,7 +15,7 @@ def token_category(tok):
         return "builtin" if tok.text in BUILTINS else "identifier"
     if tok.kind == NUMBER:
         return "number"
-    if tok.kind == OPERATORS:
+    if tok.kind in OPERATORS:
         return "operator"
     if tok.kind == INVALID:
         return "invalid"
@@ -26,6 +26,7 @@ def token_to_dict(tok):
         "category": token_category(tok),
         "text": tok.text,
         "line": tok.line,
+        "col": tok.col,
         "length": len(tok.text),
     }
 

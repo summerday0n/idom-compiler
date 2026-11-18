@@ -1,0 +1,9 @@
+main
+  BB0:
+    1: const #0
+    2: const #1
+    -> BB1
+  BB1:    ; preds BB0
+    3: add (1) (2)
+    4: write (3)
+    5: end

@@ -1,0 +1,22 @@
+digraph G {
+  graph [fontname="Courier"];
+  node [fontname="Courier", style=rounded, shape=record];
+  edge [fontname="Courier"];
+  bb0 [label="<b>BB0 | {1: const #1\l|2: const #10\l}"];
+  bb1 [label="<b>BB1 | {3: read\l|4: add (3) (1)\l}"];
+  bb2 [label="<b>join\nBB2 | {5: phi (3) (15)\l|6: phi (4) (16)\l|7: cmp (5) (2)\l|8: bge (7) (18)\l}"];
+  bb3 [label="<b>BB3 | {9: \<empty\>\l}"];
+  bb4 [label="<b>join\nBB4 | {10: phi (6) (13)\l|11: cmp (10) (2)\l|12: bge (11) (15)\l}"];
+  bb5 [label="<b>BB5 | {13: add (10) (5)\l|14: bra (10)\l}"];
+  bb6 [label="<b>BB6 | {15: add (5) (1)\l|16: add (10) (1)\l|17: bra (5)\l}"];
+  bb7 [label="<b>BB7 | {18: end\l}"];
+  bb0:s -> bb1:n [label="fall-through"];
+  bb1:s -> bb2:n [label="fall-through"];
+  bb2:s -> bb3:n [label="fall-through"];
+  bb2:s -> bb7:n [label="branch"];
+  bb3:s -> bb4:n [label="fall-through"];
+  bb4:s -> bb5:n [label="fall-through"];
+  bb4:s -> bb6:n [label="branch"];
+  bb5:s -> bb4:n [label="branch"];
+  bb6:s -> bb2:n [label="branch"];
+}

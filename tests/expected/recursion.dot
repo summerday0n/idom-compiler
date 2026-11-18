@@ -1,0 +1,42 @@
+digraph G {
+  graph [fontname="Courier"];
+  node [fontname="Courier", style=rounded, shape=record];
+  edge [fontname="Courier"];
+  bb0 [label="<b>BB0 | {1: const #10\l}"];
+  bb1 [label="<b>BB1 | {2: read\l|3: cmp (2) (1)\l|4: ble (3) (6)\l}"];
+  bb2 [label="<b>BB2 | {5: bra (6)\l}"];
+  bb3 [label="<b>join\nBB3 | {6: phi (1) (2)\l|<i7> 7: call fact (6)\l|8: write (7)\l|<i9> 9: call fib (6)\l|10: write (9)\l|11: writeNL\l|12: end\l}"];
+  bb0:s -> bb1:n [label="fall-through"];
+  bb1:s -> bb2:n [label="fall-through"];
+  bb1:s -> bb3:n [label="branch"];
+  bb2:s -> bb3:n [label="branch"];
+  subgraph cluster_fact {
+    label="function fact(k)";
+    bgcolor=lightgrey;
+    node [shape=record, style="rounded, filled",fillcolor=white];
+    fact_bb0 [label="<b>fact\nBB0 | {13: const #1\l|14: const #0\l}"];
+    fact_bb1 [label="<b>BB1 | {15: param #0 k\l|16: cmp (15) (13)\l|17: bgt (16) (19)\l}"];
+    fact_bb2 [label="<b>BB2 | {18: ret (13)\l}"];
+    fact_bb3 [label="<b>BB3 | {19: sub (15) (13)\l|<i20> 20: call fact (19)\l|21: mul (15) (20)\l|22: ret (21)\l}"];
+    fact_bb0:s -> fact_bb1:n [label="fall-through"];
+    fact_bb1:s -> fact_bb2:n [label="fall-through"];
+    fact_bb1:s -> fact_bb3:n [label="branch"];
+  }
+  subgraph cluster_fib {
+    label="function fib(k)";
+    bgcolor=lightgrey;
+    node [shape=record, style="rounded, filled",fillcolor=white];
+    fib_bb0 [label="<b>fib\nBB0 | {23: const #2\l|24: const #1\l}"];
+    fib_bb1 [label="<b>BB1 | {25: param #0 k\l|26: cmp (25) (23)\l|27: bge (26) (29)\l}"];
+    fib_bb2 [label="<b>BB2 | {28: ret (25)\l}"];
+    fib_bb3 [label="<b>BB3 | {29: sub (25) (24)\l|<i30> 30: call fib (29)\l|31: sub (25) (23)\l|<i32> 32: call fib (31)\l|33: add (30) (32)\l|34: ret (33)\l}"];
+    fib_bb0:s -> fib_bb1:n [label="fall-through"];
+    fib_bb1:s -> fib_bb2:n [label="fall-through"];
+    fib_bb1:s -> fib_bb3:n [label="branch"];
+  }
+  bb3:i7:e -> fact_bb0:b:w[color=red, style=dashed];
+  bb3:i9:e -> fib_bb0:b:w[color=red, style=dashed];
+  fact_bb3:i20:e -> fact_bb0:b:w[color=red, style=dashed];
+  fib_bb3:i30:e -> fib_bb0:b:w[color=red, style=dashed];
+  fib_bb3:i32:e -> fib_bb0:b:w[color=red, style=dashed];
+}

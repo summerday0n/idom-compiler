@@ -1,0 +1,9 @@
+main var i, x, y; array[4] a; {
+  let i <- call InputNum();
+  let x <- a[i];
+  if i > 0 then
+    let a[i] <- 5;
+    let y <- a[i]
+  fi;
+  call OutputNum(x * 10 + y)
+}.

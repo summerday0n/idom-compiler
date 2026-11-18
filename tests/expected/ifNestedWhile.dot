@@ -1,0 +1,29 @@
+digraph G {
+  graph [fontname="Courier"];
+  node [fontname="Courier", style=rounded, shape=record];
+  edge [fontname="Courier"];
+  bb0 [label="<b>BB0 | {1: const #8\l|2: const #0\l|3: const #1\l}"];
+  bb1 [label="<b>BB1 | {4: cmp (1) (1)\l|5: ble (4) (13)\l}"];
+  bb2 [label="<b>BB2 | {6: \<empty\>\l}"];
+  bb3 [label="<b>join\nBB3 | {7: phi (1) (10)\l|8: cmp (7) (2)\l|9: ble (8) (12)\l}"];
+  bb4 [label="<b>BB4 | {10: sub (7) (3)\l|11: bra (7)\l}"];
+  bb5 [label="<b>BB5 | {12: bra (20)\l}"];
+  bb6 [label="<b>BB6 | {13: \<empty\>\l}"];
+  bb7 [label="<b>join\nBB7 | {14: phi (1) (17)\l|15: cmp (14) (1)\l|16: bge (15) (19)\l}"];
+  bb8 [label="<b>BB8 | {17: add (14) (3)\l|18: bra (14)\l}"];
+  bb9 [label="<b>BB9 | {19: \<empty\>\l}"];
+  bb10 [label="<b>join\nBB10 | {20: end\l}"];
+  bb0:s -> bb1:n [label="fall-through"];
+  bb1:s -> bb2:n [label="fall-through"];
+  bb1:s -> bb6:n [label="branch"];
+  bb2:s -> bb3:n [label="fall-through"];
+  bb3:s -> bb4:n [label="fall-through"];
+  bb3:s -> bb5:n [label="branch"];
+  bb4:s -> bb3:n [label="branch"];
+  bb5:s -> bb10:n [label="branch"];
+  bb6:s -> bb7:n [label="fall-through"];
+  bb7:s -> bb8:n [label="fall-through"];
+  bb7:s -> bb9:n [label="branch"];
+  bb8:s -> bb7:n [label="branch"];
+  bb9:s -> bb10:n [label="fall-through"];
+}

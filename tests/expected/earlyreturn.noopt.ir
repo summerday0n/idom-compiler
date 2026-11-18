@@ -1,0 +1,52 @@
+main
+  BB0:
+    1: const #0
+    2: const #50
+    -> BB1
+  BB1:    ; preds BB0
+    3: read
+    4: call clamp (3) (1) (2)
+    5: write (4)
+    6: cmp (4) (2)
+    7: bne (6) (9)
+    -> BB2
+  BB2:    ; preds BB1
+    8: end
+  BB3:    ; preds BB1
+    9: write (3)
+    10: end
+
+function clamp(v, lo, hi)
+  BB0:
+    11: const #0
+    12: const #100
+    13: const #1
+    -> BB1
+  BB1:    ; preds BB0
+    14: param #0 v
+    15: param #1 lo
+    16: param #2 hi
+    17: cmp (14) (15)
+    18: bge (17) (20)
+    -> BB2
+  BB2:    ; preds BB1
+    19: ret (15)
+  BB3:    ; preds BB1
+    20: cmp (14) (16)
+    21: ble (20) (23)
+    -> BB4
+  BB4:    ; preds BB3
+    22: ret (16)
+  BB5:    ; preds BB3
+    23: <empty>
+    -> BB6
+  BB6:    ; preds BB5, BB7
+    24: phi (14) (27)
+    25: cmp (24) (12)
+    26: ble (25) (29)
+    -> BB7
+  BB7:    ; preds BB6
+    27: sub (24) (13)
+    28: bra (24)
+  BB8:    ; preds BB6
+    29: ret (24)

@@ -1,0 +1,36 @@
+digraph G {
+  graph [fontname="Courier"];
+  node [fontname="Courier", style=rounded, shape=record];
+  edge [fontname="Courier"];
+  bb0 [label="<b>BB0 | {1: const #0\l|2: const #50\l}"];
+  bb1 [label="<b>BB1 | {3: read\l|<i4> 4: call clamp (3) (1) (2)\l|5: write (4)\l|6: cmp (4) (2)\l|7: bne (6) (9)\l}"];
+  bb2 [label="<b>BB2 | {8: end\l}"];
+  bb3 [label="<b>BB3 | {9: write (3)\l|10: end\l}"];
+  bb0:s -> bb1:n [label="fall-through"];
+  bb1:s -> bb2:n [label="fall-through"];
+  bb1:s -> bb3:n [label="branch"];
+  subgraph cluster_clamp {
+    label="function clamp(v, lo, hi)";
+    bgcolor=lightgrey;
+    node [shape=record, style="rounded, filled",fillcolor=white];
+    clamp_bb0 [label="<b>clamp\nBB0 | {11: const #0\l|12: const #100\l|13: const #1\l}"];
+    clamp_bb1 [label="<b>BB1 | {14: param #0 v\l|15: param #1 lo\l|16: param #2 hi\l|17: cmp (14) (15)\l|18: bge (17) (20)\l}"];
+    clamp_bb2 [label="<b>BB2 | {19: ret (15)\l}"];
+    clamp_bb3 [label="<b>BB3 | {20: cmp (14) (16)\l|21: ble (20) (23)\l}"];
+    clamp_bb4 [label="<b>BB4 | {22: ret (16)\l}"];
+    clamp_bb5 [label="<b>BB5 | {23: \<empty\>\l}"];
+    clamp_bb6 [label="<b>join\nBB6 | {24: phi (14) (27)\l|25: cmp (24) (12)\l|26: ble (25) (29)\l}"];
+    clamp_bb7 [label="<b>BB7 | {27: sub (24) (13)\l|28: bra (24)\l}"];
+    clamp_bb8 [label="<b>BB8 | {29: ret (24)\l}"];
+    clamp_bb0:s -> clamp_bb1:n [label="fall-through"];
+    clamp_bb1:s -> clamp_bb2:n [label="fall-through"];
+    clamp_bb1:s -> clamp_bb3:n [label="branch"];
+    clamp_bb3:s -> clamp_bb4:n [label="fall-through"];
+    clamp_bb3:s -> clamp_bb5:n [label="branch"];
+    clamp_bb5:s -> clamp_bb6:n [label="fall-through"];
+    clamp_bb6:s -> clamp_bb7:n [label="fall-through"];
+    clamp_bb6:s -> clamp_bb8:n [label="branch"];
+    clamp_bb7:s -> clamp_bb6:n [label="branch"];
+  }
+  bb1:i4:e -> clamp_bb0:b:w[color=red, style=dashed];
+}

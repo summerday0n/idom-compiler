@@ -1,0 +1,38 @@
+main
+  BB0:
+    1: const #11
+    2: const #4
+    3: const #3
+    4: const #7
+    -> BB1
+  BB1:    ; preds BB0
+    5: add (1) (1)
+    6: mul (1) (2)
+    7: add (3) (4)
+    8: cmp (6) (7)
+    9: bge (8) (12)
+    -> BB2
+  BB2:    ; preds BB1
+    10: add (5) (5)
+    11: bra (13)
+  BB3:    ; preds BB1
+    12: <empty>
+    -> BB4
+  BB4:    ; preds BB2, BB3
+    13: phi (10) (5)
+    14: phi (10) (1)
+    -> BB5
+  BB5:    ; preds BB4, BB6
+    15: phi (13) (22)
+    16: phi (14) (21)
+    17: add (15) (5)
+    18: mul (16) (1)
+    19: cmp (17) (18)
+    20: ble (19) (24)
+    -> BB6
+  BB6:    ; preds BB5
+    21: add (15) (1)
+    22: add (1) (5)
+    23: bra (15)
+  BB7:    ; preds BB5
+    24: end

@@ -1,0 +1,20 @@
+digraph G {
+  graph [fontname="Courier"];
+  node [fontname="Courier", style=rounded, shape=record];
+  edge [fontname="Courier"];
+  bb0 [label="<b>BB0 | {1: const #0\l|2: const #4\l|3: addr a\l|4: const #1\l|5: const #2\l|6: const #3\l}"];
+  bb1 [label="<b>BB1 | {7: read\l|8: read\l|9: read\l|10: mul (1) (2)\l|11: adda (10) (3)\l|12: store (11) (7)\l|13: mul (4) (2)\l|14: adda (13) (3)\l|15: store (14) (7)\l|16: mul (5) (2)\l|17: adda (16) (3)\l|18: store (17) (7)\l|19: mul (6) (2)\l|20: adda (19) (3)\l|21: store (20) (7)\l|22: mul (7) (2)\l|23: adda (22) (3)\l|24: load (23)\l|25: add (24) (8)\l|26: add (24) (4)\l}"];
+  bb2 [label="<b>join\nBB2 | {27: phi (8) (31)\l|28: load (23)\l|29: cmp (28) (4)\l|30: bge (29) (41)\l}"];
+  bb3 [label="<b>BB3 | {31: add (27) (4)\l|32: cmp (7) (31)\l|33: bge (32) (40)\l}"];
+  bb4 [label="<b>BB4 | {34: add (28) (31)\l|35: mul (31) (2)\l|36: adda (35) (3)\l|37: add (28) (4)\l|38: store (36) (37)\l|39: bra (40)\l}"];
+  bb5 [label="<b>join\nBB5 | {40: bra (27)\l}"];
+  bb6 [label="<b>BB6 | {41: end\l}"];
+  bb0:s -> bb1:n [label="fall-through"];
+  bb1:s -> bb2:n [label="fall-through"];
+  bb2:s -> bb3:n [label="fall-through"];
+  bb2:s -> bb6:n [label="branch"];
+  bb3:s -> bb4:n [label="fall-through"];
+  bb3:s -> bb5:n [label="branch"];
+  bb4:s -> bb5:n [label="branch"];
+  bb5:s -> bb2:n [label="branch"];
+}

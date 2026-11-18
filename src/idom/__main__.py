@@ -1,7 +1,9 @@
 import argparse
+import json
 import sys
 
 from . import CompileError, ExecutionError, compile_source
+from .api import compile_to_dict
 
 
 def main(argv=None):
@@ -17,11 +19,16 @@ def main(argv=None):
     ap.add_argument("--no-opt", action="store_true", help="skip common subexpression "
                                                           "elimination")
     ap.add_argument("--dom", action="store_true", help="show dominators: 'dom' edges in the Dot graph")
+    ap.add_argument("--json", action="store_true", help="print tokens, errors, warnings, IR and Dot as JSON")
     args = ap.parse_args(argv)
 
     sys.setrecursionlimit(10_000)
     with open(args.source) as f:
         source = f.read()
+    if args.json:
+        result = compile_to_dict(source, optimize=not args.no_opt, dominators=args.dom)
+        print(json.dumps(result, indent=2))
+        return 1 if result["errors"] else 0
     try:
         result = compile_source(source, optimize_ir=not args.no_opt,
                                 warn=lambda m: print(m, file=sys.stderr))

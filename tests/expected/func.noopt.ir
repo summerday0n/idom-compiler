@@ -1,0 +1,18 @@
+main
+  BB0:
+    1: <empty>
+    -> BB1
+  BB1:    ; preds BB0
+    2: read
+    3: call inc (2)
+    4: write (3)
+    5: end
+
+function inc(x)
+  BB0:
+    6: const #1
+    -> BB1
+  BB1:    ; preds BB0
+    7: param #0 x
+    8: add (7) (6)
+    9: ret (8)

@@ -1,0 +1,30 @@
+main
+  BB0:
+    1: const #4
+    2: addr a
+    3: const #3
+    4: const #1
+    5: const #100
+    -> BB1
+  BB1:    ; preds BB0
+    6: read
+    7: mul (6) (1)
+    8: adda (7) (2)
+    9: load (8)
+    -> BB2
+  BB2:    ; preds BB1, BB3
+    10: phi (9) (16)
+    11: cmp (10) (3)
+    12: bge (11) (18)
+    -> BB3
+  BB3:    ; preds BB2
+    13: load (8)
+    14: add (13) (4)
+    15: store (8) (14)
+    16: load (8)
+    17: bra (10)
+  BB4:    ; preds BB2
+    18: load (8)
+    19: mul (18) (5)
+    20: add (10) (19)
+    21: end

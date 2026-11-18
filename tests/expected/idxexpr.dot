@@ -1,0 +1,8 @@
+digraph G {
+  graph [fontname="Courier"];
+  node [fontname="Courier", style=rounded, shape=record];
+  edge [fontname="Courier"];
+  bb0 [label="<b>BB0 | {1: const #1\l|2: const #4\l|3: addr a\l|4: const #7\l}"];
+  bb1 [label="<b>BB1 | {5: read\l|6: add (1) (5)\l|7: mul (6) (2)\l|8: adda (7) (3)\l|9: store (8) (4)\l|10: load (8)\l|11: write (10)\l|12: end\l}"];
+  bb0:s -> bb1:n [label="fall-through"];
+}

@@ -1,0 +1,44 @@
+main
+  BB0:
+    1: const #0
+    2: const #2
+    3: const #3
+    4: const #5
+    5: const #4
+    6: addr trans
+    7: const #10
+    8: const #1
+    9: const #99
+    10: addr arr
+    11: const #7
+    -> BB1
+  BB1:    ; preds BB0
+    12: mul (2) (4)
+    13: add (12) (3)
+    14: mul (13) (5)
+    15: adda (14) (6)
+    16: store (15) (7)
+    17: mul (2) (4)
+    18: add (17) (3)
+    19: mul (18) (5)
+    20: adda (19) (6)
+    21: store (20) (8)
+    22: mul (2) (4)
+    23: add (22) (3)
+    24: mul (23) (5)
+    25: adda (24) (6)
+    26: load (25)
+    27: add (9) (7)
+    28: mul (2) (4)
+    29: add (28) (3)
+    30: mul (29) (5)
+    31: adda (30) (6)
+    32: load (31)
+    33: add (32) (8)
+    34: mul (2) (5)
+    35: add (34) (3)
+    36: mul (35) (5)
+    37: adda (36) (10)
+    38: load (37)
+    39: add (38) (11)
+    40: end

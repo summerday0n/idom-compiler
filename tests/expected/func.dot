@@ -1,0 +1,17 @@
+digraph G {
+  graph [fontname="Courier"];
+  node [fontname="Courier", style=rounded, shape=record];
+  edge [fontname="Courier"];
+  bb0 [label="<b>BB0 | {1: \<empty\>\l}"];
+  bb1 [label="<b>BB1 | {2: read\l|<i3> 3: call inc (2)\l|4: write (3)\l|5: end\l}"];
+  bb0:s -> bb1:n [label="fall-through"];
+  subgraph cluster_inc {
+    label="function inc(x)";
+    bgcolor=lightgrey;
+    node [shape=record, style="rounded, filled",fillcolor=white];
+    inc_bb0 [label="<b>inc\nBB0 | {6: const #1\l}"];
+    inc_bb1 [label="<b>BB1 | {7: param #0 x\l|8: add (7) (6)\l|9: ret (8)\l}"];
+    inc_bb0:s -> inc_bb1:n [label="fall-through"];
+  }
+  bb1:i3:e -> inc_bb0:b:w[color=red, style=dashed];
+}

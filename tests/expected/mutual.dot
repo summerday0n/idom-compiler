@@ -1,0 +1,51 @@
+digraph G {
+  graph [fontname="Courier"];
+  node [fontname="Courier", style=rounded, shape=record];
+  edge [fontname="Courier"];
+  bb0 [label="<b>BB0 | {1: const #0\l}"];
+  bb1 [label="<b>BB1 | {2: read\l|3: cmp (2) (1)\l|4: bge (3) (7)\l}"];
+  bb2 [label="<b>BB2 | {5: sub (1) (2)\l|6: bra (7)\l}"];
+  bb3 [label="<b>join\nBB3 | {7: phi (5) (2)\l|<i8> 8: call iseven (7)\l|<i9> 9: call show (7) (8)\l|<i10> 10: call isodd (7)\l|<i11> 11: call show (8) (10)\l|12: end\l}"];
+  bb0:s -> bb1:n [label="fall-through"];
+  bb1:s -> bb2:n [label="fall-through"];
+  bb1:s -> bb3:n [label="branch"];
+  bb2:s -> bb3:n [label="branch"];
+  subgraph cluster_iseven {
+    label="function iseven(k)";
+    bgcolor=lightgrey;
+    node [shape=record, style="rounded, filled",fillcolor=white];
+    iseven_bb0 [label="<b>iseven\nBB0 | {13: const #0\l|14: const #1\l}"];
+    iseven_bb1 [label="<b>BB1 | {15: param #0 k\l|16: cmp (15) (13)\l|17: bne (16) (19)\l}"];
+    iseven_bb2 [label="<b>BB2 | {18: ret (14)\l}"];
+    iseven_bb3 [label="<b>BB3 | {19: sub (15) (14)\l|<i20> 20: call isodd (19)\l|21: ret (20)\l}"];
+    iseven_bb0:s -> iseven_bb1:n [label="fall-through"];
+    iseven_bb1:s -> iseven_bb2:n [label="fall-through"];
+    iseven_bb1:s -> iseven_bb3:n [label="branch"];
+  }
+  subgraph cluster_isodd {
+    label="function isodd(k)";
+    bgcolor=lightgrey;
+    node [shape=record, style="rounded, filled",fillcolor=white];
+    isodd_bb0 [label="<b>isodd\nBB0 | {22: const #0\l|23: const #1\l}"];
+    isodd_bb1 [label="<b>BB1 | {24: param #0 k\l|25: cmp (24) (22)\l|26: bne (25) (28)\l}"];
+    isodd_bb2 [label="<b>BB2 | {27: ret (22)\l}"];
+    isodd_bb3 [label="<b>BB3 | {28: sub (24) (23)\l|<i29> 29: call iseven (28)\l|30: ret (29)\l}"];
+    isodd_bb0:s -> isodd_bb1:n [label="fall-through"];
+    isodd_bb1:s -> isodd_bb2:n [label="fall-through"];
+    isodd_bb1:s -> isodd_bb3:n [label="branch"];
+  }
+  subgraph cluster_show {
+    label="function show(x, y)";
+    bgcolor=lightgrey;
+    node [shape=record, style="rounded, filled",fillcolor=white];
+    show_bb0 [label="<b>show\nBB0 | {31: const #100\l}"];
+    show_bb1 [label="<b>BB1 | {32: param #0 x\l|33: param #1 y\l|34: mul (32) (31)\l|35: add (34) (33)\l|36: write (35)\l|37: writeNL\l|38: ret\l}"];
+    show_bb0:s -> show_bb1:n [label="fall-through"];
+  }
+  bb3:i8:e -> iseven_bb0:b:w[color=red, style=dashed];
+  bb3:i9:e -> show_bb0:b:w[color=red, style=dashed];
+  bb3:i10:e -> isodd_bb0:b:w[color=red, style=dashed];
+  bb3:i11:e -> show_bb0:b:w[color=red, style=dashed];
+  iseven_bb3:i20:e -> isodd_bb0:b:w[color=red, style=dashed];
+  isodd_bb3:i29:e -> iseven_bb0:b:w[color=red, style=dashed];
+}

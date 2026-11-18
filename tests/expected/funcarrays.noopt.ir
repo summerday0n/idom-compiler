@@ -1,0 +1,88 @@
+main
+  BB0:
+    1: const #0
+    2: const #4
+    3: addr g
+    4: const #1
+    -> BB1
+  BB1:    ; preds BB0
+    5: read
+    6: mul (1) (2)
+    7: adda (6) (3)
+    8: store (7) (5)
+    9: mul (1) (2)
+    10: adda (9) (3)
+    11: load (10)
+    12: call sumsq (11)
+    13: mul (1) (2)
+    14: adda (13) (3)
+    15: load (14)
+    16: add (12) (15)
+    17: mul (4) (2)
+    18: adda (17) (3)
+    19: store (18) (16)
+    20: call noargs
+    21: call noargs
+    22: mul (1) (2)
+    23: adda (22) (3)
+    24: load (23)
+    25: mul (4) (2)
+    26: adda (25) (3)
+    27: load (26)
+    28: add (24) (27)
+    29: write (28)
+    30: end
+
+function sumsq(n)
+  BB0:
+    31: const #0
+    32: const #5
+    33: const #4
+    34: addr tmp
+    35: const #1
+    -> BB1
+  BB1:    ; preds BB0
+    36: param #0 n
+    -> BB2
+  BB2:    ; preds BB1, BB3
+    37: phi (31) (44)
+    38: cmp (37) (32)
+    39: bge (38) (46)
+    -> BB3
+  BB3:    ; preds BB2
+    40: mul (37) (33)
+    41: adda (40) (34)
+    42: mul (37) (36)
+    43: store (41) (42)
+    44: add (37) (35)
+    45: bra (37)
+  BB4:    ; preds BB2
+    46: <empty>
+    -> BB5
+  BB5:    ; preds BB4, BB6
+    47: phi (31) (59)
+    48: phi (31) (58)
+    49: cmp (47) (32)
+    50: bge (49) (61)
+    -> BB6
+  BB6:    ; preds BB5
+    51: mul (47) (33)
+    52: adda (51) (34)
+    53: load (52)
+    54: mul (47) (33)
+    55: adda (54) (34)
+    56: load (55)
+    57: mul (53) (56)
+    58: add (48) (57)
+    59: add (47) (35)
+    60: bra (47)
+  BB7:    ; preds BB5
+    61: ret (48)
+
+void function noargs()
+  BB0:
+    62: const #7
+    -> BB1
+  BB1:    ; preds BB0
+    63: write (62)
+    64: ret

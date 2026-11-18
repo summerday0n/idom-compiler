@@ -1,0 +1,41 @@
+digraph G {
+  graph [fontname="Courier"];
+  node [fontname="Courier", style=rounded, shape=record];
+  edge [fontname="Courier"];
+  bb0 [label="<b>BB0 | {1: const #0\l|2: const #4\l|3: addr g\l|4: const #1\l}"];
+  bb1 [label="<b>BB1 | {5: read\l|6: mul (1) (2)\l|7: adda (6) (3)\l|8: store (7) (5)\l|9: load (7)\l|<i10> 10: call sumsq (9)\l|11: add (10) (9)\l|12: mul (4) (2)\l|13: adda (12) (3)\l|14: store (13) (11)\l|<i15> 15: call noargs\l|<i16> 16: call noargs\l|17: load (7)\l|18: load (13)\l|19: add (17) (18)\l|20: write (19)\l|21: end\l}"];
+  bb0:s -> bb1:n [label="fall-through"];
+  subgraph cluster_sumsq {
+    label="function sumsq(n)";
+    bgcolor=lightgrey;
+    node [shape=record, style="rounded, filled",fillcolor=white];
+    sumsq_bb0 [label="<b>sumsq\nBB0 | {22: const #0\l|23: const #5\l|24: const #4\l|25: addr tmp\l|26: const #1\l}"];
+    sumsq_bb1 [label="<b>BB1 | {27: param #0 n\l}"];
+    sumsq_bb2 [label="<b>join\nBB2 | {28: phi (22) (35)\l|29: cmp (28) (23)\l|30: bge (29) (37)\l}"];
+    sumsq_bb3 [label="<b>BB3 | {31: mul (28) (24)\l|32: adda (31) (25)\l|33: mul (28) (27)\l|34: store (32) (33)\l|35: add (28) (26)\l|36: bra (28)\l}"];
+    sumsq_bb4 [label="<b>BB4 | {37: \<empty\>\l}"];
+    sumsq_bb5 [label="<b>join\nBB5 | {38: phi (22) (47)\l|39: phi (22) (46)\l|40: cmp (38) (23)\l|41: bge (40) (49)\l}"];
+    sumsq_bb6 [label="<b>BB6 | {42: mul (38) (24)\l|43: adda (42) (25)\l|44: load (43)\l|45: mul (44) (44)\l|46: add (39) (45)\l|47: add (38) (26)\l|48: bra (38)\l}"];
+    sumsq_bb7 [label="<b>BB7 | {49: ret (39)\l}"];
+    sumsq_bb0:s -> sumsq_bb1:n [label="fall-through"];
+    sumsq_bb1:s -> sumsq_bb2:n [label="fall-through"];
+    sumsq_bb2:s -> sumsq_bb3:n [label="fall-through"];
+    sumsq_bb2:s -> sumsq_bb4:n [label="branch"];
+    sumsq_bb3:s -> sumsq_bb2:n [label="branch"];
+    sumsq_bb4:s -> sumsq_bb5:n [label="fall-through"];
+    sumsq_bb5:s -> sumsq_bb6:n [label="fall-through"];
+    sumsq_bb5:s -> sumsq_bb7:n [label="branch"];
+    sumsq_bb6:s -> sumsq_bb5:n [label="branch"];
+  }
+  subgraph cluster_noargs {
+    label="function noargs()";
+    bgcolor=lightgrey;
+    node [shape=record, style="rounded, filled",fillcolor=white];
+    noargs_bb0 [label="<b>noargs\nBB0 | {50: const #7\l}"];
+    noargs_bb1 [label="<b>BB1 | {51: write (50)\l|52: ret\l}"];
+    noargs_bb0:s -> noargs_bb1:n [label="fall-through"];
+  }
+  bb1:i10:e -> sumsq_bb0:b:w[color=red, style=dashed];
+  bb1:i15:e -> noargs_bb0:b:w[color=red, style=dashed];
+  bb1:i16:e -> noargs_bb0:b:w[color=red, style=dashed];
+}

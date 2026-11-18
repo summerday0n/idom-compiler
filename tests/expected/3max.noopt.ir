@@ -1,0 +1,39 @@
+main
+  BB0:
+    1: <empty>
+    -> BB1
+  BB1:    ; preds BB0
+    2: read
+    3: read
+    4: read
+    5: cmp (2) (3)
+    6: blt (5) (13)
+    -> BB2
+  BB2:    ; preds BB1
+    7: cmp (2) (4)
+    8: blt (7) (10)
+    -> BB3
+  BB3:    ; preds BB2
+    9: bra (11)
+  BB4:    ; preds BB2
+    10: <empty>
+    -> BB5
+  BB5:    ; preds BB3, BB4
+    11: phi (2) (4)
+    12: bra (18)
+  BB6:    ; preds BB1
+    13: cmp (3) (4)
+    14: blt (13) (16)
+    -> BB7
+  BB7:    ; preds BB6
+    15: bra (17)
+  BB8:    ; preds BB6
+    16: <empty>
+    -> BB9
+  BB9:    ; preds BB7, BB8
+    17: phi (3) (4)
+    -> BB10
+  BB10:    ; preds BB5, BB9
+    18: phi (11) (17)
+    19: write (18)
+    20: end

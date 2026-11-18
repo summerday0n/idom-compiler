@@ -1,0 +1,16 @@
+main
+  BB0:
+    1: const #1
+    2: const #4
+    3: addr a
+    4: const #7
+    -> BB1
+  BB1:    ; preds BB0
+    5: read
+    6: add (1) (5)
+    7: mul (6) (2)
+    8: adda (7) (3)
+    9: store (8) (4)
+    10: load (8)
+    11: write (10)
+    12: end

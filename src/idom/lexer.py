@@ -15,11 +15,12 @@ RELATIONAL_OPS = {"==", "!=", "<", "<=", ">", ">="}
 IDENT = "ident"
 NUMBER = "number"
 EOF = "eof"
+INVALID = "invalid"
 
 
 @dataclass(frozen=True)
 class Token:
-    kind: str     # IDENT, NUMBER, EOF, keyword, symbol
+    kind: str     # IDENT, NUMBER, EOF, INVALID, keyword, symbol
     text: str
     line: int
     col: int
@@ -32,7 +33,7 @@ class Token:
         return "end of file" if self.kind == EOF else repr(self.text)
 
 
-def tokenize(source):
+def tokenize(source, tolerant=False):
     tokens = []
     i, line, line_start = 0, 1, 0
     n = len(source)
@@ -67,7 +68,10 @@ def tokenize(source):
                     i += len(sym)
                     break
             else:
-                raise CompileError(f"unexpected character {c!r}", line, col)
+                if not tolerant:
+                    raise CompileError(f"unexpected character {c!r}", line, col)
+                tokens.append(Token(INVALID, c, line, col))
+                i += 1
 
 
 class Lexer:
